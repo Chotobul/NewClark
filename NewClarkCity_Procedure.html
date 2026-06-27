@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뉴클락시티 도시개발사업 추진절차 핸드북</title>
+  
+  <style>
+    /* ─── Apple Premium Design System & CSS Variables ─── */
+    @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800&family=SF+Pro+Text:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --bg: #f5f5f7;              /* Apple Light Gray (canvas-parchment) */
+      --card-solid: #ffffff;
+      --border: rgba(0, 0, 0, 0.08); /* Apple Thin Border */
+      --text-main: #1d1d1f;       /* Apple Deep Black/Charcoal */
+      --text-muted: #86868b;      /* Apple Gray */
+      
+      /* Apple Action Blue Accent */
+      --primary: #0066cc;
+      --primary-hover: #0059b3;
+      --primary-glow: rgba(0, 102, 204, 0.08);
+
+      /* Theme colors for division badges */
+      --color-domestic: #0066cc;
+      --color-local: #34c759;
+      --color-core: #ff9500;
+      
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 96px 0 80px 0; /* height of global nav (44px) + sub-nav (52px) */
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+    }
+
+    /* ─── Apple Global Nav ─── */
+    .global-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      background: rgba(29, 29, 31, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .global-nav-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #f5f5f7;
+      letter-spacing: -0.12px;
+    }
+
+    /* ─── Apple Sticky Sub-nav ─── */
+    .sub-nav-sticky {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-nav-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sub-nav-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    /* ─── Apple Section Tiles (Alternating Canvases) ─── */
+    .section-tile {
+      width: 100%;
+      padding: 64px 0 80px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tile.parchment {
+      background-color: var(--bg);
+    }
+
+    .section-tile.white {
+      background-color: #ffffff;
+    }
+
+    .section-tile-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+    }
+
+    /* ─── Header Hero Intro ─── */
+    .hero-intro {
+      text-align: center;
+      padding: 40px 0 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── iOS Style Segmented Control (View Tab Switcher) ─── */
+    .controls-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: rgba(120, 120, 128, 0.08);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #515154;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .tab-btn.active {
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ─── Modern Search Bar ─── */
+    .search-container {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 10px;
+      padding: 10px 16px 10px 38px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* ─── Premium Spec Table ─── */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .apple-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+      min-width: 1000px;
+    }
+
+    .apple-table th {
+      background: #f5f5f7;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .apple-table tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .apple-table tbody tr:hover {
+      background: rgba(0, 102, 204, 0.015);
+      cursor: pointer;
+    }
+
+    .apple-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .apple-table td {
+      padding: 18px;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    /* Category Badges */
+    .phase-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(0,0,0,0.04);
+      color: var(--text-main);
+    }
+
+    .phase-badge.phase-1 { background: rgba(0, 102, 204, 0.05); color: #0066cc; }
+    .phase-badge.phase-2 { background: rgba(52, 199, 89, 0.05); color: #34c759; }
+    .phase-badge.phase-3 { background: rgba(255, 149, 0, 0.05); color: #ff9500; }
+    .phase-badge.phase-4 { background: rgba(94, 92, 230, 0.05); color: #5e5ce6; }
+    .phase-badge.phase-5 { background: rgba(255, 59, 48, 0.05); color: #ff3b30; }
+    .phase-badge.phase-6 { background: rgba(255, 69, 58, 0.05); color: #ff453a; }
+    .phase-badge.phase-7 { background: rgba(100, 210, 255, 0.05); color: #64d2ff; }
+    .phase-badge.phase-8 { background: rgba(142, 142, 147, 0.05); color: #8e8e93; }
+
+    /* Tags styling */
+    .bullet-list {
+      list-style: none;
+    }
+    
+    .bullet-list li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 6px;
+    }
+
+    .bullet-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .tag-law {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      background: #f5f5f7;
+      padding: 3px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .tag-duration {
+      font-weight: 700;
+      color: #6e6e73; /* Apple Gray */
+      font-size: 0.85rem;
+    }
+
+    .star-core {
+      color: var(--color-core);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    /* ─── Detail Drawer Modal ─── */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -480px;
+      width: 480px;
+      height: 100%;
+      background: #ffffff;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+      z-index: 1001;
+      transition: right 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      border-left: 1px solid var(--border);
+      padding: 40px 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-input, .drawer-textarea, .drawer-select {
+      width: 100%;
+      background: #f5f5f7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+      margin-top: 4px;
+    }
+    .drawer-input:focus, .drawer-textarea:focus, .drawer-select:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .drawer-textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .drawer-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .drawer-section {
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding-bottom: 18px;
+    }
+
+    .drawer-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .drawer-section-body {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Apple Global Nav -->
+<nav class="global-nav">
+  <div class="global-nav-content">
+    <span style="font-weight: 600; letter-spacing: 0.5px;">K-water</span>
+    <span style="opacity: 0.3;">/</span>
+    <span style="color: var(--text-muted);">해외 사업 가이드 및 핸드북</span>
+  </div>
+</nav>
+
+<!-- Apple Sticky Sub-nav -->
+<div class="sub-nav-sticky">
+  <div class="sub-nav-content">
+    <h1 class="sub-nav-title">뉴클락시티 도시개발사업 추진절차 핸드북</h1>
+    <div id="row-count-badge" style="font-size: 0.8rem; font-weight: 700; color: var(--primary); background: var(--primary-glow); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0, 102, 204, 0.12);">
+      총 19단계 구성
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  
+  <!-- [1] 헤더 인트로 세션 (White Tile) -->
+  <section class="section-tile white">
+    <div class="section-tile-content">
+      <div class="hero-intro">
+        <h2 class="hero-title">통합 개발사업 추진 절차</h2>
+        <p class="hero-description">
+          BCDA 합작투자(JV) 방식을 적용한 필리핀 뉴클락 도시개발사업의 국내외 추진 절차입니다. 국내 기조실/본사 내부 의사결정과 필리핀 현지 인허가·법규를 종합 수록하여, 실무진의 가독성을 극대화한 Apple 스타일의 핸드북입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- [2] 리스트 테이블 세션 (Parchment Tile) -->
+  <section class="section-tile parchment" style="padding-top: 40px;">
+    <div class="section-tile-content">
+      
+      <!-- 컨트롤 바 -->
+      <div class="controls-wrapper">
+        <div class="filter-tabs">
+          <button class="tab-btn active" id="tab-all" onclick="filterByPhase('all')">전체 절차</button>
+          <button class="tab-btn" id="tab-phase1" onclick="filterByPhase('사업발굴')">발굴</button>
+          <button class="tab-btn" id="tab-phase2" onclick="filterByPhase('사업개발')">개발</button>
+          <button class="tab-btn" id="tab-phase3" onclick="filterByPhase('의사결정')">의결</button>
+          <button class="tab-btn" id="tab-phase4" onclick="filterByPhase('제안·협상')">협상</button>
+          <button class="tab-btn" id="tab-phase5" onclick="filterByPhase('법인·재원')">법인·재원</button>
+          <button class="tab-btn" id="tab-phase6" onclick="filterByPhase('토지·인허가')">토지·인허가</button>
+          <button class="tab-btn" id="tab-phase7" onclick="filterByPhase('시공·운영')">시공·운영</button>
+          <button class="tab-btn" id="tab-phase8" onclick="filterByPhase('사업관리')">사업관리</button>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button onclick="addNewStep()" style="background-color: var(--primary); color: white; border: none; font-size: 0.82rem; padding: 0 14px; height: 36px; border-radius: 18px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity 0.2s ease;">
+            <svg viewBox="0 0 24 24" style="width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:3;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            단계 추가
+          </button>
+          <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="handbook-search" class="search-input" placeholder="업무명, 법령, 번호 검색..." oninput="handleSearch(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 에이프릴 스타일 명세 테이블 -->
+      <div class="table-container">
+        <table class="apple-table" id="handbook-table">
+          <thead>
+            <tr>
+              <th style="width: 120px;">단계구분</th>
+              <th style="width: 180px;">소분류 (추진절차)</th>
+              <th style="width: 320px;">국내 내부 업무 및 관련규정</th>
+              <th style="width: 320px;">외부/필리핀 현지 업무 및 관련법령</th>
+              <th style="width: 100px;">소요기간</th>
+              <th style="width: 130px; text-align: center;">순서 / 관리</th>
+            </tr>
+          </thead>
+          <tbody id="handbook-tbody">
+            <!-- JS dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- 상세 드로워 모달 -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer-modal">
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <div class="drawer-header" style="margin-bottom: 16px;">
+      <div>
+        <div class="drawer-title" id="dr-title">추진단계 상세 편집</div>
+        <div id="dr-step-display" style="display: none;"></div>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()">&times;</button>
+    </div>
+    
+    <div class="drawer-content" style="flex: 1; overflow-y: auto; padding-right: 4px;">
+      <input type="hidden" id="edit-dr-step" />
+      
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">단계 구분 (카테고리)</div>
+        <select id="dr-phase-select" class="drawer-select">
+          <option value="사업발굴">사업발굴</option>
+          <option value="사업개발">사업개발</option>
+          <option value="의사결정">의사결정</option>
+          <option value="제안·협상">제안·협상</option>
+          <option value="법인·재원">법인·재원</option>
+          <option value="토지·인허가">토지·인허가</option>
+          <option value="시공·운영">시공·운영</option>
+          <option value="사업관리">사업관리</option>
+        </select>
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">소분류 (추진단계명)</div>
+        <input type="text" id="dr-category-input" class="drawer-input" placeholder="소분류 입력..." />
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">국내 본사 내부 업무</div>
+        <textarea id="dr-dom-task-input" class="drawer-textarea" placeholder="국내 업무 입력..."></textarea>
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">국내 관련 법령 및 사규</div>
+        <input type="text" id="dr-dom-law-input" class="drawer-input" placeholder="국내 규정 입력..." />
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">외부 / 필리핀 현지 업무</div>
+        <textarea id="dr-loc-task-input" class="drawer-textarea" placeholder="현지 업무 입력..."></textarea>
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">필리핀 관련 법령 및 규정</div>
+        <input type="text" id="dr-loc-law-input" class="drawer-input" placeholder="현지 법령 입력..." />
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">추정 소요기간</div>
+        <input type="text" id="dr-duration-input" class="drawer-input" placeholder="소요기간 입력 (예: 1~2개월)..." />
+      </div>
+
+      <div class="drawer-section" style="border: none; margin-bottom: 16px; padding-bottom: 12px;">
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; user-select: none;">
+          <input type="checkbox" id="dr-iscore-input" style="width: 16px; height: 16px; margin: 0;" />
+          ★ 핵심의사결정 과업으로 설정 (★CP)
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-footer" style="display: flex; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 16px;">
+      <button class="btn-pill" onclick="closeDrawer()" style="background: rgba(120, 120, 128, 0.1); color: var(--text-main); flex: 1;">취소</button>
+      <button class="btn-pill" onclick="saveDrawerEdit()" style="flex: 1;">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── Dataset Transcribed from User Uploaded Screenshot ───
+  let handbookData = [
+    {
+      phase: "사업발굴",
+      step: "S01",
+      category: "사업발굴",
+      domTask: "사업정보 수집·보고, NDA 체결",
+      domLaw: "해외사업 §5(정보수집)",
+      locTask: "",
+      locLaw: "",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "사업발굴",
+      step: "S02",
+      category: "사업성 기초조사",
+      domTask: "투자·경제·재무·기술 기초조사",
+      domLaw: "해외사업 §6(추진계획 수립), §16(현지조사)",
+      locTask: "",
+      locLaw: "",
+      duration: "2~3개월",
+      isCore: false
+    },
+    {
+      phase: "사업발굴",
+      step: "S03",
+      category: "사업 선정",
+      domTask: "해외사업 선정위원회 → 사업선정",
+      domLaw: "해외사업 §20(해외사업 선정위원회 심의), §11(전문인력 확보)",
+      locTask: "",
+      locLaw: "",
+      duration: "1개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S04",
+      category: "사업수행 총괄방침",
+      domTask: "전담팀(TF), PM선정, 컨소시엄, EPC/O&M 계획 등",
+      domLaw: "해외사업 §19(사업전담팀 구성), §24(컨소시엄 구성)",
+      locTask: "",
+      locLaw: "",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S05",
+      category: "예비투자심사",
+      domTask: "예비투자심사 (총사업비 50억 & 자체재원 30억↑)",
+      domLaw: "투심규정 §3①1호(심사대상), §4(심사의 종류), §5②(예비심사 시기)",
+      locTask: "",
+      locLaw: "",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S06",
+      category: "사업개발권 확보",
+      domTask: "사업개발권 확보(MOU) 체결",
+      domLaw: "해외사업 §25(협약 및 계약의 체결), 협약및법률 §5(협약검토)",
+      locTask: "BCDA 사업개발 MOU 협상·체결",
+      locLaw: "BCDA Charter(RA 7227) §4, BCDA-PEZA MOA",
+      duration: "2~3개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S07",
+      category: "자문사 선정",
+      domTask: "재무/법률/회계/세무/기술 자문",
+      domLaw: "협약및법률 §9(사외 법률자문 계약의 체결), 해외사업 §18(용역 및 자문)",
+      locTask: "현지 법무·회계·기술자문사 계약",
+      locLaw: "Corporation Code(RA 11232)",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S08",
+      category: "(예비타당성조사)",
+      domTask: "KDI 예비타당성조사 (총사업비 2,000억 & 재정부담 1,000억↑)",
+      domLaw: "공운법 §40③·시행령 §27의2, 국가재정법 §38(기획예산처 주관)",
+      locTask: "",
+      locLaw: "",
+      duration: "6~9개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S09",
+      category: "사업타당성 조사",
+      domTask: "경제성·기술 타당성 본조사 (F/S 수행)",
+      domLaw: "해외사업 §21(사업성 검토)",
+      locTask: "현지 F/S·지질·수문·환경 본조사",
+      locLaw: "PD 1586(EIA), NBC(PD 1096)",
+      duration: "6~9개월",
+      isCore: false
+    },
+    {
+      phase: "사업개발",
+      step: "S10",
+      category: "사업제안서 작성",
+      domTask: "사업구조 확정, 투자분석, 사업계획서 및 입찰서류 작성",
+      domLaw: "해외사업 §22(사업시행계획 수립)",
+      locTask: "EPC사 사전 모집, 선정방식 결정(구매심의) - EOI발송 → Pre-Q → LOI 체결",
+      locLaw: "해외건설촉진법 §21(구매심의규정)",
+      duration: "3~4개월",
+      isCore: false
+    },
+    {
+      phase: "의사결정",
+      step: "S11",
+      category: "사전검토(투심전)",
+      domTask: "사전검토 7개 분야 (법률·재산권·갈등·진단·설계·재무·인력)",
+      domLaw: "투심규정 §5의2①(사전검토), 협약및법률 §10(법률검토)",
+      locTask: "",
+      locLaw: "",
+      duration: "1개월",
+      isCore: false
+    },
+    {
+      phase: "의사결정",
+      step: "S12",
+      category: "★ 본투자심사",
+      domTask: "본투자심사 + 해외사업리스크관리위",
+      domLaw: "투심규정 §5⑤9호, 해외사업 §8①(내부의사결정)",
+      locTask: "",
+      locLaw: "",
+      duration: "1~2개월",
+      isCore: true
+    },
+    {
+      phase: "의사결정",
+      step: "S13",
+      category: "투자 및 자금심의위원회",
+      domTask: "투자및자금업무심의위원회 (해외 100억 또는 USD 1,000만↑)",
+      domLaw: "운영지침 §2①2호",
+      locTask: "",
+      locLaw: "",
+      duration: "1개월",
+      isCore: false
+    },
+    {
+      phase: "의사결정",
+      step: "S14",
+      category: "★ 정부부처 협의",
+      domTask: "부처 사전협의, 예타대상 여부 등 (기후에너지환경부·재정경제부)",
+      domLaw: "해외사업 §13②(부처협의), §31②(외환보고), 공운법 §40③·시행령 §29의2",
+      locTask: "",
+      locLaw: "",
+      duration: "2~3개월",
+      isCore: true
+    },
+    {
+      phase: "의사결정",
+      step: "S15",
+      category: "경영전략회의",
+      domTask: "경영전략회의 심의",
+      domLaw: "경영전략회의 운영규정",
+      locTask: "",
+      locLaw: "",
+      duration: "1개월",
+      isCore: false
+    },
+    {
+      phase: "의사결정",
+      step: "S16",
+      category: "★ 이사회의결",
+      domTask: "이사회 의결사항 심의",
+      domLaw: "이사회 운영규정",
+      locTask: "",
+      locLaw: "",
+      duration: "1개월",
+      isCore: true
+    },
+    {
+      phase: "제안·협상",
+      step: "S17",
+      category: "★ 제안서 제출",
+      domTask: "제안서, 입찰보증서류 제출",
+      domLaw: "해외사업 §23(사업의 입찰, 제안 등)",
+      locTask: "USP 초안, 인허가 사전협의 (DHSUD·BCDA·CDC)",
+      locLaw: "RA 11966 PPP Code §4·§11(USP), IRR(시행 2024.4.6), DHSUD Charter(RA 11201)",
+      duration: "",
+      isCore: true
+    },
+    {
+      phase: "제안·협상",
+      step: "S18",
+      category: "사업권 확보",
+      domTask: "",
+      domLaw: "",
+      locTask: "(개발단계) USP 정식 제출 → OPS 부여",
+      locLaw: "RA 11966 PPP Code §4·§11, 서명 2023.12.5 / IRR 2024.4.6, BOT Law 전면대체",
+      duration: "2~3개월",
+      isCore: false
+    },
+    {
+      phase: "제안·협상",
+      step: "S19",
+      category: "사업권 확보",
+      domTask: "",
+      domLaw: "",
+      locTask: "(승인단계) 협상 조건에 대해 상무기관 승인",
+      locLaw: "RA 11966 §12·§13-15, PHP150억↑ NEDA Board / 25~150억 PPPGB, ICC 일부 국가사업 심의",
+      duration: "",
+      isCore: false
+    },
+    {
+      phase: "제안·협상",
+      step: "S20",
+      category: "사업권 확보",
+      domTask: "",
+      domLaw: "",
+      locTask: "(조달단계) Swiss Challenge / EPC 계약확정",
+      locLaw: "",
+      duration: "",
+      isCore: false
+    },
+    {
+      phase: "제안·협상",
+      step: "S21",
+      category: "계약 체결",
+      domTask: "계약 체결",
+      domLaw: "해외사업 §25(협약 및 계약의 체결), §26②(공사·용역계약), 협약및법률 §5(협약검토)",
+      locTask: "본계약 체결, EPC·O&M·요금계약 초안",
+      locLaw: "RA 11966 §13, Civil Code of Philippines",
+      duration: "2~3개월",
+      isCore: false
+    },
+    {
+      phase: "법인·재원",
+      step: "S22",
+      category: "SPC 설립",
+      domTask: "현물·현금 출자 집행",
+      domLaw: "해외사업 §13(해외출자회사의 설립)",
+      locTask: "SPC 설립, SEC 등록",
+      locLaw: "RA 11232 §13~24, 헌법 Art.XII §7~§11, 외국환거래법 §18(ODI 신고)",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "법인·재원",
+      step: "S23",
+      category: "SPC 설립",
+      domTask: "",
+      domLaw: "",
+      locTask: "외국인투자등록(FIA), BOI/CDC 등록(인센티브), K-SURE 해외투자보험 가입",
+      locLaw: "FIA(RA 7042) + RA 11647(시행 2022.3.17), DME 최소자본 USD 200k, USD 100k = 첨단기술·스타트업·필리핀고용 과반(≥15명), K-SURE(한국무역보험공사), 무역보험법 §34",
+      duration: "1~2개월",
+      isCore: false
+    },
+    {
+      phase: "법인·재원",
+      step: "S24",
+      category: "SPC 설립",
+      domTask: "재원 조달 - 금융 계약 · 자금 인출 (PF·ECA·MDB)",
+      domLaw: "외국환거래법 §18(자본거래 신고)",
+      locTask: "현지 금융계약·계좌개설·환헤지",
+      locLaw: "BSP Regulations, Foreign Exchange Manual",
+      duration: "2~3개월",
+      isCore: false
+    },
+    {
+      phase: "토지·인허가",
+      step: "S25",
+      category: "토지 확보",
+      domTask: "",
+      domLaw: "",
+      locTask: "토지확보-장기임차(50+25년)/SPC",
+      locLaw: "헌법 Art.XII §7(외국인 토지소유 금지), RA 7652 Investors' Lease Act(50+25), Public Land Act(CA 141)",
+      duration: "3~6개월",
+      isCore: false
+    },
+    {
+      phase: "토지·인허가",
+      step: "S26",
+      category: "환경영향평가(EIS)",
+      domTask: "",
+      domLaw: "해외사업 §15(환경사회분야 관리)",
+      locTask: "환경영향평가(EIS) → ECC 발급",
+      locLaw: "PD 1586(EIS System), DENR DAO 2003-30(EIS 60영업일), RA 9275 Clean Water Act §14, RA 9729",
+      duration: "8~12개월",
+      isCore: false
+    },
+    {
+      phase: "토지·인허가",
+      step: "S27",
+      category: "마스터플랜 수립",
+      domTask: "",
+      domLaw: "",
+      locTask: "마스터플랜 수립·승인(DHSUD 재심의)",
+      locLaw: "DHSUD Charter(RA 11201), Urban Dev. Housing Act(RA 7279), NBC(PD 1096)",
+      duration: "6~9개월",
+      isCore: false
+    },
+    {
+      phase: "토지·인허가",
+      step: "S28",
+      category: "건축 및 개발허가",
+      domTask: "",
+      domLaw: "해외사업 §27(인허가 등)",
+      locTask: "건축·개발허가(Building Permit), 원스톱 인허가(BCDA·CDC·LGU)",
+      locLaw: "NBC(PD 1096), LGC(RA 7160), Fire Code(RA 9514)",
+      duration: "3~6개월",
+      isCore: false
+    },
+    {
+      phase: "시공·운영",
+      step: "S29",
+      category: "시공 관리 (EPC)",
+      domTask: "본부 시공·운영 관리",
+      domLaw: "해외사업 §7(해외사업관리), §26(공사·용역계약)",
+      locTask: "EPC 시공착수 → 시설 건설",
+      locLaw: "NBC(PD 1096), Labor Code(PD 442) - DOLE Orders",
+      duration: "24~36개월",
+      isCore: false
+    },
+    {
+      phase: "시공·운영",
+      step: "S30",
+      category: "파견인력 안전 확보",
+      domTask: "해외 파견인력 안전확보",
+      domLaw: "해외사업 §15의2(안전확보), §12(직원의 해외파견), §38(현지고용인의 채용)",
+      locTask: "현지 안전관리·BCP 운영",
+      locLaw: "OSH Standards(DOLE), RA 11058(OSH Law)",
+      duration: "시공 전기간",
+      isCore: false
+    },
+    {
+      phase: "시공·운영",
+      step: "S31",
+      category: "시운전 및 상업운전",
+      domTask: "시운전·상업운전 개시(O&M·수익회수)",
+      domLaw: "해외사업 §7(해외사업관리)",
+      locTask: "O&M 개시·요금부과·수익회수",
+      locLaw: "Public Service Act(CA 146, RA 11659), 상·하수도=public utility (LWUA)",
+      duration: "운영 30년+",
+      isCore: false
+    },
+    {
+      phase: "사업관리",
+      step: "S32",
+      category: "사업관리위원회",
+      domTask: "사업관리위원회(월1회/분기), 30%·60% 재무점검",
+      domLaw: "해외사업 §30(사업관리위원회 보고)",
+      locTask: "현지 경영성과 보고",
+      locLaw: "",
+      duration: "운영 전기간",
+      isCore: false
+    },
+    {
+      phase: "사업관리",
+      step: "S33",
+      category: "리스크 모니터링",
+      domTask: "해외사업리스크관리위(운영), IRR 최초 1%P↓ + 추가 1%P↓ 시 보완",
+      domLaw: "투심규정 §21①1호(사업성 관리), 해외사업 §29의2(재무성과 분석)",
+      locTask: "현지 운영지표 모니터링",
+      locLaw: "",
+      duration: "중대 리스크 시",
+      isCore: false
+    }
+  ];
+
+  // 로컬 스토리지 데이터 동기화 초기화
+  const defaultHandbookData = JSON.parse(JSON.stringify(handbookData));
+  handbookData = JSON.parse(localStorage.getItem('ncc_handbook_data_apple_v4')) || defaultHandbookData;
+
+  function saveState() {
+    localStorage.setItem('ncc_handbook_data_apple_v4', JSON.stringify(handbookData));
+  }
+
+  // 기본값 초기화 기능 노출 (테스트 및 초기화 편의성)
+  window.resetHandbookToDefault = function() {
+    if (!confirm("주의!\n\n현재 수정한 모든 추진절차 정보를 지우고 오리지널 33단계 데이터로 초기화하시겠습니까?")) return;
+    handbookData = JSON.parse(JSON.stringify(defaultHandbookData));
+    saveState();
+    renderTable();
+    alert("오리지널 추진절차 데이터로 복원되었습니다.");
+  };
+
+  let currentPhaseFilter = 'all';
+  let currentSearchQuery = '';
+
+  // Render initially
+  window.onload = function() {
+    renderTable();
+    // 서브 헤더 배지에 복원 버튼 주입
+    const badge = document.getElementById('row-count-badge');
+    badge.style.cursor = 'pointer';
+    badge.title = '클릭 시 오리지널 데이터로 초기화';
+    badge.onclick = resetHandbookToDefault;
+  };
+
+  function renderTable() {
+    const tbody = document.getElementById('handbook-tbody');
+    tbody.innerHTML = '';
+    
+    let filtered = handbookData.filter(item => {
+      // Phase Filter
+      if (currentPhaseFilter !== 'all' && item.phase !== currentPhaseFilter) {
+        return false;
+      }
+      
+      // Search Filter
+      if (currentSearchQuery) {
+        const query = currentSearchQuery.toLowerCase();
+        const matchesSearch = 
+          item.category.toLowerCase().includes(query) ||
+          item.domTask.toLowerCase().includes(query) ||
+          item.domLaw.toLowerCase().includes(query) ||
+          item.locTask.toLowerCase().includes(query) ||
+          item.locLaw.toLowerCase().includes(query) ||
+          item.step.toLowerCase().includes(query);
+        return matchesSearch;
+      }
+      
+      return true;
+    });
+
+    // Update row count badge
+    document.getElementById('row-count-badge').innerText = `총 ${filtered.length}단계 표시 중 (클릭 시 데이터 초기화)`;
+
+    filtered.forEach(item => {
+      const realIdx = handbookData.findIndex(d => d.step === item.step);
+      const tr = document.createElement('tr');
+      tr.onclick = () => openDrawer(item);
+      
+      let phaseClass = 'phase-1';
+      if (item.phase === '사업개발') phaseClass = 'phase-2';
+      else if (item.phase === '의사결정') phaseClass = 'phase-3';
+      else if (item.phase === '제안·협상') phaseClass = 'phase-4';
+      else if (item.phase === '법인·재원') phaseClass = 'phase-5';
+      else if (item.phase === '토지·인허가') phaseClass = 'phase-6';
+      else if (item.phase === '시공·운영') phaseClass = 'phase-7';
+      else if (item.phase === '사업관리') phaseClass = 'phase-8';
+
+      const coreStar = item.isCore ? '<span class="star-core">★</span>' : '';
+
+      tr.innerHTML = `
+        <td><span class="phase-badge ${phaseClass}">${item.phase}</span></td>
+        <td><strong>${coreStar}${item.category}</strong></td>
+        <td>
+          ${item.domTask ? `
+            <ul class="bullet-list">
+              <li>${item.domTask}</li>
+            </ul>
+          ` : '<span style="color: var(--text-muted); font-style: italic;">국내 관련업무 없음</span>'}
+          ${item.domLaw ? `<span class="tag-law">${item.domLaw}</span>` : ''}
+        </td>
+        <td>
+          ${item.locTask ? `
+            <ul class="bullet-list">
+              <li>${item.locTask}</li>
+            </ul>
+          ` : '<span style="color: var(--text-muted); font-style: italic;">현지 관련업무 없음</span>'}
+          ${item.locLaw ? `<span class="tag-law" style="background-color: rgba(52, 199, 89, 0.05); color: #34c759;">${item.locLaw}</span>` : ''}
+        </td>
+        <td><span class="tag-duration">${item.duration}</span></td>
+        <td onclick="event.stopPropagation();">
+          <div style="display: flex; gap: 4px; justify-content: center; align-items: center;">
+            <button onclick="event.stopPropagation(); moveRowUp(${realIdx})" title="순서 위로" style="background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); border-radius: 4px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: background 0.2s;">▲</button>
+            <button onclick="event.stopPropagation(); moveRowDown(${realIdx})" title="순서 아래로" style="background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); border-radius: 4px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: background 0.2s;">▼</button>
+          </div>
+        </td>
+      `;
+      
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.filterByPhase = function(phase) {
+    currentPhaseFilter = phase;
+    
+    // Manage active states of buttons
+    const btns = document.querySelectorAll('.filter-tabs .tab-btn');
+    btns.forEach(btn => btn.classList.remove('active'));
+    
+    if (phase === 'all') document.getElementById('tab-all').classList.add('active');
+    else if (phase === 'Ⅰ. 사업발굴') document.getElementById('tab-phase1').classList.add('active');
+    else if (phase === 'Ⅱ. 사업개발') document.getElementById('tab-phase2').classList.add('active');
+    else if (phase === 'Ⅲ. 의사결정') document.getElementById('tab-phase3').classList.add('active');
+    else if (phase === 'Ⅳ. 제안·협상') document.getElementById('tab-phase4').classList.add('active');
+    else if (phase === 'Ⅴ. 법인·재원') document.getElementById('tab-phase5').classList.add('active');
+    else if (phase === 'Ⅵ. 토지·인허가') document.getElementById('tab-phase6').classList.add('active');
+    else if (phase === 'Ⅶ. 시공·운영') document.getElementById('tab-phase7').classList.add('active');
+    else if (phase === 'Ⅷ. 사업관리') document.getElementById('tab-phase8').classList.add('active');
+    
+    renderTable();
+  };
+
+  window.handleSearch = function(val) {
+    currentSearchQuery = val;
+    renderTable();
+  };
+
+  // ─── 위치 순서 조정 기능 ───
+  window.moveRowUp = function(idx) {
+    if (idx <= 0) return;
+    const temp = handbookData[idx];
+    handbookData[idx] = handbookData[idx - 1];
+    handbookData[idx - 1] = temp;
+    saveState();
+    renderTable();
+  };
+
+  window.moveRowDown = function(idx) {
+    if (idx >= handbookData.length - 1) return;
+    const temp = handbookData[idx];
+    handbookData[idx] = handbookData[idx + 1];
+    handbookData[idx + 1] = temp;
+    saveState();
+    renderTable();
+  };
+
+  // ─── 단계 삭제 기능 ───
+  window.deleteRow = function(idx) {
+    if (!confirm(`주의!\n\n정말로 이 단계(${handbookData[idx].category})를 영구히 삭제하시겠습니까?`)) return;
+    handbookData.splice(idx, 1);
+    saveState();
+    renderTable();
+  };
+
+  // ─── 단계 신규 등록 ───
+  window.addNewStep = function() {
+    let maxNum = 0;
+    handbookData.forEach(item => {
+      const match = item.step.match(/\d+/);
+      if (match) {
+        const num = parseInt(match[0]);
+        if (num > maxNum) maxNum = num;
+      }
+    });
+    const nextNum = maxNum + 1;
+    const nextStepCode = "S" + (nextNum < 10 ? "0" + nextNum : nextNum);
+
+    document.getElementById('edit-dr-step').value = "__NEW__";
+    document.getElementById('dr-step-display').innerText = "";
+    document.getElementById('dr-title').innerText = "신규 단계 추가";
+    
+    document.getElementById('dr-phase-select').value = "사업발굴";
+    document.getElementById('dr-category-input').value = "";
+    document.getElementById('dr-dom-task-input').value = "";
+    document.getElementById('dr-dom-law-input').value = "";
+    document.getElementById('dr-loc-task-input').value = "";
+    document.getElementById('dr-loc-law-input').value = "";
+    document.getElementById('dr-duration-input').value = "1~2개월";
+    document.getElementById('dr-iscore-input').checked = false;
+
+    document.getElementById('edit-dr-step').setAttribute('data-next-code', nextStepCode);
+
+    document.getElementById('drawer-modal').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+  };
+
+  // ─── Drawer Modal Controller ───
+  function openDrawer(item) {
+    document.getElementById('edit-dr-step').value = item.step;
+    document.getElementById('dr-step-display').innerText = "";
+    document.getElementById('dr-title').innerText = item.category;
+    
+    document.getElementById('dr-phase-select').value = item.phase;
+    document.getElementById('dr-category-input').value = item.category;
+    document.getElementById('dr-dom-task-input').value = item.domTask || '';
+    document.getElementById('dr-dom-law-input').value = item.domLaw || '';
+    document.getElementById('dr-loc-task-input').value = (item.locTask || '').replace(/<br\s*\/?>/gi, '\n');
+    document.getElementById('dr-loc-law-input').value = item.locLaw || '';
+    document.getElementById('dr-duration-input').value = item.duration || '';
+    document.getElementById('dr-iscore-input').checked = !!item.isCore;
+
+    document.getElementById('drawer-modal').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+  }
+
+  window.saveDrawerEdit = function() {
+    const step = document.getElementById('edit-dr-step').value;
+    
+    if (step === "__NEW__") {
+      const nextCode = document.getElementById('edit-dr-step').getAttribute('data-next-code');
+      const newStep = {
+        phase: document.getElementById('dr-phase-select').value,
+        step: nextCode,
+        category: document.getElementById('dr-category-input').value || "미지정 과업",
+        domTask: document.getElementById('dr-dom-task-input').value.trim(),
+        domLaw: document.getElementById('dr-dom-law-input').value.trim(),
+        locTask: document.getElementById('dr-loc-task-input').value.trim().replace(/\n/g, '<br>'),
+        locLaw: document.getElementById('dr-loc-law-input').value.trim(),
+        duration: document.getElementById('dr-duration-input').value.trim() || "1개월",
+        isCore: document.getElementById('dr-iscore-input').checked
+      };
+      handbookData.push(newStep);
+    } else {
+      const item = handbookData.find(d => d.step === step);
+      if (!item) return;
+
+      item.phase = document.getElementById('dr-phase-select').value;
+      item.category = document.getElementById('dr-category-input').value;
+      item.domTask = document.getElementById('dr-dom-task-input').value.trim();
+      item.domLaw = document.getElementById('dr-dom-law-input').value.trim();
+      item.locTask = document.getElementById('dr-loc-task-input').value.trim().replace(/\n/g, '<br>');
+      item.locLaw = document.getElementById('dr-loc-law-input').value.trim();
+      item.duration = document.getElementById('dr-duration-input').value.trim();
+      item.isCore = document.getElementById('dr-iscore-input').checked;
+    }
+
+    saveState();
+    renderTable();
+    closeDrawer();
+  };
+
+  window.closeDrawer = function() {
+    document.getElementById('drawer-modal').classList.remove('open');
+    document.getElementById('drawer-backdrop').classList.remove('open');
+  }
+</script>
+</body>
+</html>
